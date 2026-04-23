@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Lista com DocumentFragment</title>
+</head>
+<body>
+    <button id="criarListaBtn">Criar Lista</button>
+    <ul id="minhaLista"></ul>
+
+    <script>
+        document.getElementById('criarListaBtn').addEventListener('click', function() {
+                const fragment = document.createDocumentFragment();
+                    for(let i = 1; i <= 5; i++) {
+                     const li = document.createElement('li');
+                    li.textContent = `Item ${i}`;
+                fragment.appendChild(li);
+            }
+                const lista = document.getElementById('minhaLista');
+                lista.appendChild(fragment);
+                this.disabled = true;
+            this.textContent = 'Lista Criada!';
+        });
+    </script>
+</body>
+</html>
